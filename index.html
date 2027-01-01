@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="map" role="application" aria-label="Map of the valley. Drag to move, scroll or pinch to zoom, or use the arrow, plus and minus keys."></div>
-<noscript><img src="overview.webp?v=974ecd2566" alt="Map of the valley" style="width:100%"></noscript>
+<noscript><img src="overview.webp?v=8743d3b203" alt="Map of the valley" style="width:100%"></noscript>
 <script src="leaflet/leaflet.js"></script>
 <script>
 const W = 19200, H = 13600, TOP = 5;                       // the full drawing, and the zoom level at which it is that size
@@ -31,11 +31,11 @@ const CLOSEST = 4;                                          // how far in you ca
 const map = L.map("map", { crs: L.CRS.Simple, zoomSnap: 0.25, zoomDelta: 1, wheelPxPerZoomLevel: 100, maxZoom: CLOSEST, zoomControl: false, attributionControl: false, maxBoundsViscosity: 0.9 });
 const all = L.latLngBounds(map.unproject([0, H], TOP), map.unproject([W, 0], TOP));
 map.createPane("under").style.zIndex = 100;
-L.imageOverlay("overview.webp?v=974ecd2566", all, { pane: "under" }).addTo(map);           // a small copy underneath, so there is never a hole while the sharp pieces load
+L.imageOverlay("overview.webp?v=8743d3b203", all, { pane: "under" }).addTo(map);           // a small copy underneath, so there is never a hole while the sharp pieces load
 
 const fine = window.devicePixelRatio > 1.4 ? 1 : 0;        // sharper pieces for high-density screens
 const opts = { tileSize: 512 >> fine, zoomOffset: fine, minNativeZoom: 0, maxNativeZoom: TOP - fine, minZoom: -3, maxZoom: CLOSEST, bounds: all, noWrap: true, keepBuffer: 3 };
-const land = L.tileLayer("tiles/map/{z}/{x}/{y}.avif?v=974ecd2566", opts);
+const land = L.tileLayer("tiles/map/{z}/{x}/{y}.avif?v=8743d3b203", opts);
 land.on("tileloadstart", e => { e.tile.style.width = e.tile.style.height = opts.tileSize + 1 + "px"; });      // a hair of overlap, so no lines show between the pieces
 land.addTo(map);
 function limits() { map.setMinZoom(Math.min(map.getBoundsZoom(all), TOP)); }
